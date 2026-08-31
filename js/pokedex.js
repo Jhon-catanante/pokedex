@@ -130,7 +130,7 @@
       card.style.setProperty("--type", hexOf(p.types[0]));
       card.style.setProperty("--type2", hexOf(p.types[1] || p.types[0]));
       card.style.setProperty("--i", Math.min(i, 28));
-      card.style.setProperty("--sway", (-(i % 7) * 0.11).toFixed(2) + "s");
+      card.style.setProperty("--sway", (-(i % 11) * 0.27).toFixed(2) + "s");
       card.innerHTML =
         '<div class="dexno">Nº ' + String(p.id).padStart(3, "0") + "</div>" +
         '<div class="sprite"><img loading="lazy" alt="' + displayName(p) + '" src="' + (p.sprite || p.artwork) + '" ' +

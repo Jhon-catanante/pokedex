@@ -418,9 +418,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line
   display: grid;
   place-items: center;
   margin-bottom: 4px;
-  transform-origin: 50% 88%;
-  animation: sway 3.6s ease-in-out infinite;
+  transform-origin: 50% 92%;
+  animation: sway 3s ease-in-out infinite;
   animation-delay: var(--sway, 0s);
+  will-change: transform;
 }
 .card:hover .sprite { animation-play-state: paused; }
 .card img {
@@ -436,8 +437,11 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line
 .card.cry img { animation: cry-shake 0.6s var(--ease); }
 
 @keyframes sway {
-  0%, 100% { transform: translateY(0) rotate(-2.4deg); }
-  50% { transform: translateY(-4px) rotate(2.4deg); }
+  0%   { transform: rotate(-4deg) translateY(0); }
+  25%  { transform: rotate(2deg) translateY(-4px); }
+  50%  { transform: rotate(4deg) translateY(-6px); }
+  75%  { transform: rotate(-2deg) translateY(-3px); }
+  100% { transform: rotate(-4deg) translateY(0); }
 }
 @keyframes cry-shake {
   0% { transform: scale(1) rotate(0); }
@@ -987,5 +991,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+  /* mantém só o balanço suave (bem mais lento) para quem pediu menos movimento */
+  .card .sprite {
+    animation: sway 7s ease-in-out infinite !important;
+  }
 }
