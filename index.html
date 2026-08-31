@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PeoKedex — Pokédex Gerações 1, 2 e 3</title>
+  <meta name="description" content="Pokédex das gerações 1, 2 e 3 (Kanto, Johto e Hoenn) com detonado escrito e vídeos do YouTube." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="pokeball"></span> Peo<b>Kedex</b></a>
+      <nav class="nav">
+        <a href="index.html" class="active">Pokédex</a>
+        <a href="detonado.html">Detonado</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Alternar tema claro/escuro">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Pokédex — Gerações 1, 2 e 3</h1>
+      <p>386 Pokémon de Kanto, Johto e Hoenn. Busque, filtre por tipo e abra qualquer um para ver status, evolução e ficha completa.</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="segmented" id="genTabs">
+        <button data-gen="all" class="active">Todas</button>
+        <button data-gen="1">Gen 1 · Kanto</button>
+        <button data-gen="2">Gen 2 · Johto</button>
+        <button data-gen="3">Gen 3 · Hoenn</button>
+      </div>
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="search" placeholder="Buscar por nome ou número (ex: pikachu, 025)" />
+      </label>
+
+      <div class="select">
+        <select id="typeFilter"><option value="">Todos os tipos</option></select>
+      </div>
+      <div class="select">
+        <select id="sortBy">
+          <option value="id">Nº da Pokédex</option>
+          <option value="name">Nome (A-Z)</option>
+          <option value="total">Total de status</option>
+        </select>
+      </div>
+
+      <div class="count" id="count"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nenhum Pokémon encontrado com esses filtros.</p>
+  </main>
+
+  <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+  <footer class="footer">
+    Dados: <a href="https://pokeapi.co" target="_blank" rel="noopener">PokéAPI</a> ·
+    Sprites: <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">PokéAPI/sprites</a> ·
+    Projeto pessoal, sem fins lucrativos. Pokémon © Nintendo / Game Freak / The Pokémon Company.
+  </footer>
+
+  <script src="data/pokemon.js"></script>
+  <script src="data/moves.js"></script>
+  <script src="js/pokedex.js"></script>
+</body>
+</html>

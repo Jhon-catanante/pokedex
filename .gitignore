@@ -1,0 +1,10 @@
+# dependências (se um dia usar npm)
+node_modules/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# logs / temporários
+*.log

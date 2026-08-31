@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detonado — Gerações 1, 2 e 3 | PeoKedex</title>
+  <meta name="description" content="Detonado escrito de Pokémon Red/Blue, Gold/Silver e Ruby/Sapphire com vídeos do YouTube para os pontos difíceis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="pokeball"></span> Peo<b>Kedex</b></a>
+      <nav class="nav">
+        <a href="index.html">Pokédex</a>
+        <a href="detonado.html" class="active">Detonado</a>
+      </nav>
+      <span class="spacer"></span>
+      <button class="icon-btn" data-theme-toggle type="button" aria-label="Alternar tema claro/escuro">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Detonado — Gerações 1, 2 e 3</h1>
+      <p>
+        Guia por seções (início, cada ginásio, chefões da história, Elite Four e pós-jogo), com
+        <strong>links de vídeo do YouTube</strong> em cada ponto que costuma travar o jogador.
+      </p>
+    </section>
+
+    <div class="game-picker" id="gamePicker"></div>
+    <div id="gameContent"></div>
+  </main>
+
+  <footer class="footer">
+    Os vídeos abrem uma busca no YouTube para trazer sempre guias atualizados.
+    Pokémon © Nintendo / Game Freak / The Pokémon Company. Projeto pessoal, sem fins lucrativos.
+  </footer>
+
+  <script src="data/detonado.js"></script>
+  <script src="js/detonado.js"></script>
+</body>
+</html>
