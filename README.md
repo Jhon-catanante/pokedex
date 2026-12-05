@@ -1,4 +1,4 @@
-# PeoKedex
+# Pokédex
 
 Pokédex das gerações 1, 2 e 3 (Kanto, Johto e Hoenn, 386 Pokémon) com detonado escrito de
 Red/Blue, Gold/Silver e Ruby/Sapphire.
