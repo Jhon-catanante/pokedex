@@ -1,4 +1,4 @@
-/* ===== PeoKedex — lógica da Pokédex ===== */
+/* ===== Pokédex — lógica da Pokédex ===== */
 (function () {
   "use strict";
 

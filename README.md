@@ -1,69 +1,63 @@
-# PeoKedex
+# Pokédex
 
-Site com uma **Pokédex das gerações 1, 2 e 3** (Kanto, Johto e Hoenn — 386 Pokémon)
-e um **detonado escrito** de Red/Blue, Gold/Silver e Ruby/Sapphire, com links de
-vídeo do YouTube nos pontos que costumam travar o jogador.
+Pokédex das gerações 1, 2 e 3 (Kanto, Johto e Hoenn, 386 Pokémon) com detonado escrito de
+Red/Blue, Gold/Silver e Ruby/Sapphire.
 
-## Front-end
+**Acesse:** https://jhon-catanante.github.io/pokedex/
 
-Design atualizado (2025): header de vidro com blur, cartões com brilho na cor do
-tipo, tema **claro/escuro** (botão no header, lembra a escolha), fonte Inter +
-Outfit, animações suaves e ficha em modal com barras de status animadas.
-Link direto para um Pokémon: `index.html#025` já abre a ficha do Pikachu.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-script_de_dados-339933?logo=nodedotjs&logoColor=white)
 
-- **Grito do Pokémon:** clicar no card (ou no sprite dentro da ficha) toca o
-  cry do jogo — versão *legacy* (GB/GBC) para Gen 1-2, *latest* para Gen 3.
-- **Animação:** os sprites ficam com um balanço leve contínuo e dão uma
-  "sacudida" ao serem clicados (respeita `prefers-reduced-motion`).
-- **Golpes & set (por jogo):** cada ficha tem abas Yellow / Crystal / Emerald com
-  os golpes por nível (tipo, poder, PP), a lista de MT/MH e um **set sugerido**
-  gerado do learnset (melhor STAB + cobertura) + link para a análise da
-  comunidade no **Smogon**. Categoria físico/especial segue a regra por tipo das
-  gerações 1-3.
-- **Detonado:** cada seção tem **um vídeo fixo** do YouTube (guia dedicado nos
-  pontos difíceis; detonado completo de referência no resto).
+## Sobre
 
-## Como abrir
+Fiz este projeto para reunir em um só lugar o que eu consultava em vários sites enquanto jogava as
+três primeiras gerações: status, evolução, golpes por jogo e um detonado que aponta exatamente os
+trechos em que o jogador costuma travar.
 
-**Opção 1 — clique duplo:** abra `index.html` no navegador. Os dados vêm de
-`data/pokemon.js`, então funciona sem servidor (só os sprites precisam de internet).
+Foi também o projeto em que pratiquei consumo de API e geração de dados estáticos: em vez de chamar
+a PokéAPI a cada acesso, escrevi um script em Node.js que baixa e normaliza os dados uma vez, e o
+site passa a funcionar sem servidor.
 
-**Opção 2 — servidor local (recomendado):**
+## Funcionalidades
 
-```bash
-# Python
-python -m http.server 8777
-# ou Node
-npx serve .
-```
+- **Pokédex:** busca, filtro por tipo, abas por geração e ficha em modal com status animados e
+  cadeia de evolução. Link direto para um Pokémon pela URL (`#025` abre a ficha do Pikachu).
+- **Golpes por jogo:** abas Yellow, Crystal e Emerald com golpes por nível (tipo, poder e PP),
+  lista de MT/MH e um set sugerido calculado a partir do learnset (melhor STAB e cobertura).
+  A categoria física/especial segue a regra por tipo das gerações 1 a 3.
+- **Grito do Pokémon:** clique no card ou no sprite para ouvir o cry, na versão de cada geração.
+- **Detonado:** texto dividido por seções, cada uma com um vídeo de apoio nos pontos difíceis.
+- **Tema claro e escuro:** com preferência salva e animações que respeitam `prefers-reduced-motion`.
 
-Depois acesse http://localhost:8777
+## Decisões técnicas
+
+| Decisão | Motivo |
+|---|---|
+| Dados pré-gerados em `data/` | O site abre instantaneamente e funciona sem backend. O script `scripts/fetch-pokemon.js` regera tudo a partir da PokéAPI quando necessário. |
+| Dados expostos também como `.js` | Permite abrir o `index.html` direto do disco, sem servidor, já que `fetch` de arquivo local é bloqueado pelos navegadores. |
+| Set sugerido calculado no cliente | A partir do learnset, priorizo golpes STAB de maior poder e completo com cobertura de tipos. |
+| JavaScript sem framework | Escopo de conteúdo com pouco estado; o projeto continua leve e fácil de hospedar. |
 
 ## Estrutura
 
-| Arquivo | O que é |
+| Arquivo | Conteúdo |
 |---|---|
-| `index.html` | Pokédex: busca, filtro por tipo, abas por geração, modal com status/evolução |
-| `detonado.html` | Detonado dos 3 jogos, por seções, com vídeos |
-| `data/pokemon.json` / `data/pokemon.js` | Dados dos 386 Pokémon: stats, evolução, cry, learnset por jogo (gerado da PokéAPI) |
-| `data/moves.json` / `data/moves.js` | Dicionário de golpes: tipo, poder, PP, precisão |
-| `data/detonado.js` | Texto do detonado + 1 vídeo fixo por seção |
-| `scripts/fetch-pokemon.js` | Regera os dados da Pokédex |
+| `index.html` | Pokédex |
+| `detonado.html` | Detonado dos três jogos |
+| `data/pokemon.json` · `data/pokemon.js` | 386 Pokémon: status, evolução, cry e learnset por jogo |
+| `data/moves.json` · `data/moves.js` | Dicionário de golpes |
+| `data/detonado.js` | Texto do detonado e vídeos por seção |
+| `scripts/fetch-pokemon.js` | Regeração dos dados a partir da PokéAPI |
 
-## Atualizar os dados da Pokédex
-
-```bash
-node scripts/fetch-pokemon.js
-```
-
-Baixa tudo da [PokéAPI](https://pokeapi.co) e regrava `data/pokemon.json` e `data/pokemon.js`.
-
-## Publicar de graça
-
-É um site estático — dá para hospedar em GitHub Pages, Netlify, Cloudflare Pages
-ou Vercel arrastando a pasta.
+Para executar localmente, sirvo a pasta com `npx serve .` ou `python -m http.server`.
 
 ## Créditos
 
-Dados: PokéAPI · Sprites: repositório PokeAPI/sprites ·
-Pokémon © Nintendo / Game Freak / The Pokémon Company. Projeto pessoal, sem fins lucrativos.
+Dados: [PokéAPI](https://pokeapi.co). Sprites carregados do repositório PokeAPI/sprites.
+Pokémon © Nintendo, Game Freak e The Pokémon Company. Projeto de fã, sem fins lucrativos.
+
+## Autor
+
+**João Victor Catanante**: [GitHub](https://github.com/Jhon-catanante)

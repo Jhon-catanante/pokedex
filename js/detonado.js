@@ -1,4 +1,4 @@
-/* ===== PeoKedex - render do Detonado ===== */
+/* ===== Pokédex - render do Detonado ===== */
 (function () {
   "use strict";
 
